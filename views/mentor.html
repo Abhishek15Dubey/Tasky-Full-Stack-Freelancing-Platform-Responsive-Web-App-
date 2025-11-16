@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join as a Mentor | Tasky</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        purple: {
+                            '50': '#faf5ff',
+                            '100': '#f3e8ff',
+                            '200': '#e9d5ff',
+                            '300': '#d8b4fe',
+                            '400': '#c084fc',
+                            '500': '#a855f7',
+                            '600': '#9333ea',
+                            '700': '#7e22ce',
+                            '800': '#6b21a8',
+                            '900': '#581c87',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #9333ea;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex-shrink-0 flex items-center hover:opacity-80 transition-opacity cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-md">
+                            <i class="fas fa-tasks text-white text-lg"></i>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-400 bg-clip-text text-transparent" style="background-clip: text;">Tasky</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="browsetask.html" class="nav-link text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">Browse Tasks</a>
+                        <a href="#" id="postTaskButton" class="nav-link text-gray-500 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-base font-medium">Post Task</a>
+                        <a href="login.html" class="nav-link text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+                        <a href="signup.html" class="bg-purple-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-purple-700 transition-colors">Sign Up</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" class="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-br from-purple-900 to-purple-700 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold tracking-tight sm:text-5xl mb-6">
+                    Become a Mentor
+                </h1>
+                <p class="text-xl text-purple-200 max-w-3xl mx-auto">
+                    Share your knowledge and experience to help fellow students succeed academically
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Mentor Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Become a Mentor?</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Make a meaningful impact while building your own skills and network
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-graduation-cap text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Share Your Expertise</h3>
+                    <p class="text-gray-600">
+                        Help fellow students understand complex concepts and excel in their studies. Your knowledge can make a real difference.
+                    </p>
+                </div>
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Build Your Skills</h3>
+                    <p class="text-gray-600">
+                        Teaching others reinforces your own learning and develops valuable communication and leadership skills.
+                    </p>
+                </div>
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Expand Your Network</h3>
+                    <p class="text-gray-600">
+                        Connect with students across India and build lasting relationships that can benefit your career.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mentor Requirements Section -->
+    <div class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Who Can Be a Mentor?</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Senior Students</h3>
+                                <p class="text-gray-600">Currently enrolled in 3rd or 4th year of undergraduate studies or pursuing postgraduate degrees.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Alumni</h3>
+                                <p class="text-gray-600">Graduates who want to give back to their alma mater and help current students succeed.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Industry Professionals</h3>
+                                <p class="text-gray-600">Working professionals who can provide career guidance and real-world insights.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Academic Excellence</h3>
+                                <p class="text-gray-600">Strong academic record and ability to explain complex concepts clearly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Mentor Benefits</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center">
+                            <i class="fas fa-rupee-sign text-green-600 mr-3"></i>
+                            <span class="text-gray-700">Earn money while helping others</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-certificate text-blue-600 mr-3"></i>
+                            <span class="text-gray-700">Receive mentor certification</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-star text-yellow-600 mr-3"></i>
+                            <span class="text-gray-700">Build your reputation and ratings</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-calendar text-purple-600 mr-3"></i>
+                            <span class="text-gray-700">Flexible schedule - work when you want</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-orange-600 mr-3"></i>
+                            <span class="text-gray-700">Recognition as a top mentor</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Simple steps to start your mentoring journey
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">1</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Apply</h3>
+                    <p class="text-gray-600">Submit your application with academic credentials and areas of expertise.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">2</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Get Verified</h3>
+                    <p class="text-gray-600">Our team reviews your application and verifies your credentials.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">3</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Start Mentoring</h3>
+                    <p class="text-gray-600">Begin helping students and earning money for your expertise.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">4</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Grow & Earn</h3>
+                    <p class="text-gray-600">Build your reputation and increase your earnings over time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="py-20 bg-gradient-to-br from-purple-900 to-purple-700 text-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Make a Difference?</h2>
+            <p class="text-xl text-purple-200 mb-8">
+                Join our community of mentors and start helping students succeed today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="signup.html" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-purple-700 bg-white hover:bg-gray-50 focus:outline-none transition-colors">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Become a Mentor
+                </a>
+                <a href="contact.html" class="inline-flex items-center px-8 py-3 border border-white text-base font-medium rounded-full shadow-sm text-white bg-transparent hover:bg-white/10 focus:outline-none transition-colors">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto py-16 px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="col-span-2">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-md">
+                            <i class="fas fa-tasks text-white text-lg"></i>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold bg-gradient-to-r from-purple-400 to-purple-300 bg-clip-text text-transparent" style="background-clip: text;">Tasky</span>
+                    </div>
+                    <p class="mt-4 text-gray-400">
+                        The premium platform for student academic collaboration and support.
+                    </p>
+                    <div class="mt-6 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider text-purple-400 uppercase">Solutions</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Assignment Help</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Research Papers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Lab Reports</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Presentation Design</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider text-purple-400 uppercase">Company</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="about.html" class="text-gray-300 hover:text-white">About Us</a></li>
+                        <li><a href="mentor.html" class="text-gray-300 hover:text-white">Join as Mentor</a></li>
+                        <li><a href="partners.html" class="text-gray-300 hover:text-white">Campus Partners</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-16 pt-10 border-t border-gray-800 flex flex-col md:flex-row justify-between">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 Tasky. All rights reserved.
+                </p>
+                <div class="mt-4 md:mt-0 flex space-x-8">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Navigation Script -->
+    <script src="shared/navigation.js"></script>
+</body>
+</html>
+
